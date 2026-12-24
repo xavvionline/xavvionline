@@ -1,0 +1,46 @@
+/*
+  tokens.css — the ONLY file in the project that holds colour literals.
+
+  PALETTE PROVENANCE (sampled, never invented):
+  Source A  brand/LOGO XAVVI PNG.png        IHDR colortype 2 (RGB), 2000x2000, 100% opaque
+            mode pixel  #d9fa87 (89.4% of the field)  -> --lime
+            glyph pixel #1e281d (modal dark of the mark) -> --ink
+  Source B  brand/LOGO XAVVI PNG...png      IHDR colortype 6 (RGBA), 2000x2000
+            89.5% of pixels alpha 0 with pure-black RGB -> resized premultiplied in build
+            glyph modal pixel #1c261c (same mark, same ink within JPEG-free rounding)
+  Source C  brand/LOGO XAVVI JPG.jpg.jpeg   JPEG, 3 channels, same field #d9fa87
+  Source D  reference/XAVVI 1.jpg.jpeg      1600x900 JPEG
+            wordmark pixel #fefffd           -> --white
+            headline pixel #90dc46           -> --leaf
+            field pixels   #010f00 / #001300 -> --deep / --deep-2
+            glyph body     #004000           -> --forest
+  Every other tint in the stylesheet is derived with color-mix() from these.
+*/
+:root {
+  --lime: #d9fa87;
+  --ink: #1e281d;
+  --white: #fefffd;
+  --leaf: #90dc46;
+  --forest: #004000;
+  --deep: #010f00;
+  --deep-2: #001300;
+
+  --color-accent: var(--lime);
+  --color-accent-2: var(--leaf);
+  --bg: var(--deep);
+  --bg-raise: color-mix(in srgb, var(--forest) 22%, var(--deep-2));
+  --text: var(--white);
+  --text-dim: color-mix(in srgb, var(--white) 68%, var(--deep));
+  --text-faint: color-mix(in srgb, var(--white) 42%, var(--deep));
+  --line: color-mix(in srgb, var(--lime) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--lime) 34%, transparent);
+  --up: var(--leaf);
+  --down: color-mix(in srgb, var(--white) 55%, var(--deep));
+  --down-hue: color-mix(in srgb, var(--lime) 30%, var(--ink));
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: clamp(74px, 8vw, 140px);
+  --wrap: min(86%, 1232px);
+  --font: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

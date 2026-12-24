@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Xavvi — keys that outlast tomorrow's machines</title>
+<meta name="description" content="Xavvi pairs a Solana token with locked-down payment checks, plus a market board that never waits on anything." />
+<meta name="theme-color" content="{{THEME}}" />
+<meta property="og:title" content="Xavvi" />
+<meta property="og:description" content="Signatures built to outlast tomorrow's machines. Live Solana market board." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://xavvi.online/" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/app.css" />
+<script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro-run");setTimeout(function(){d.classList.remove("intro-run","intro-go")},2200)}})(document.documentElement)</script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+
+<div class="top" id="top">
+  {{CA_SLOT}}
+  <header class="bar">
+    <a class="brand" href="#hero" aria-label="Xavvi home">
+      <img class="brand-logo" src="brand/xavvi-logo-96.png" width="36" height="36" alt="" />
+      <span class="brand-word">Xavvi</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#market">Market</a>
+      <a href="#features">Features</a>
+      <a href="#flow">Flow</a>
+      <a href="#token">Token</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="socials">{{SOCIALS}}</div>
+  </header>
+</div>
+
+<main>
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="grain"></i></div>
+  <div class="wrap sdk">
+    <div class="sdk-heading">
+      <div class="sdk-title">
+        <span class="pill" data-intro style="--d:100" id="status-pill" data-state="loading"><i class="dot"></i><span id="status-text">Syncing market feed</span></span>
+        <h1 id="hero-title"><span>Signatures built</span> <span>to outlast tomorrow's</span> <span class="accent">machines.</span></h1>
+      </div>
+      <div class="sdk-intro">
+        <p class="lede" data-intro style="--d:520">Xavvi: a Solana token with one stubborn conviction. Every transfer deserves scrutiny from locked-down silicon, judged by limits its owner wrote, well ahead of any approval tap.</p>
+        <div class="actions sdk-actions" data-intro style="--d:620">
+          <a class="btn btn-solid mag" href="#market">Open the board</a>
+          <a class="btn btn-ghost mag" href="#checks">See the checks</a>
+        </div>
+      </div>
+    </div>
+    <div class="stage" id="stage" data-intro style="--d:680">
+      <canvas class="dither" id="dither" aria-hidden="true"></canvas>
+      <div class="layers" aria-hidden="true">
+        <div class="layer l-back" data-depth="0.35"><i class="ring r1"></i><i class="ring r2"></i></div>
+        <div class="layer l-mid" data-depth="0.7"><span class="glyph g-glow"></span></div>
+        <div class="layer l-front" data-depth="1.25"><span class="glyph g-main"></span></div>
+        <div class="layer l-spark" data-depth="1.9"><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+      <div class="terminal" id="terminal">
+        <div class="terminal-bar"><span>xavvi board</span><span class="terminal-live"><i class="dot"></i>feed</span></div>
+        <div class="terminal-code">
+          <div class="tline"><span aria-hidden="true">$</span><code data-t="xavvi watch --chain solana"></code></div>
+          <div class="tline"><span aria-hidden="true">&gt;</span><code data-t="ranking boosted pairs, ten at a time"></code></div>
+          <div class="tline"><span aria-hidden="true">&gt;</span><code data-t="slot one waits for the token address"></code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" data-intro style="--d:760" aria-label="Trending Solana tokens, live">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+</section>
+
+<section class="stats" id="stats" aria-label="Live market summary">
+  <div class="wrap">
+    <div class="stats-card gb" data-reveal>
+      <div class="stat"><span class="stat-k">Pairs listed below</span><b class="stat-v" id="st-pairs">—</b></div>
+      <div class="stat"><span class="stat-k">Combined 24h volume</span><b class="stat-v" id="st-vol">—</b></div>
+      <div class="stat"><span class="stat-k">Combined liquidity</span><b class="stat-v" id="st-liq">—</b></div>
+      <div class="stat"><span class="stat-k">Strongest 24h move</span><b class="stat-v" id="st-move">—</b><span class="stat-sub" id="st-sym">&nbsp;</span></div>
+    </div>
+    <p class="stats-note" data-reveal>Every figure above is summed from the board below, nothing else.</p>
+  </div>
+</section>
+
+<section class="market" id="market" aria-labelledby="market-title">
+  <div class="wrap">
+    <p class="tag" data-reveal><i class="dot"></i>Live board</p>
+    <div class="market-head" data-reveal>
+      <h2 id="market-title" data-split>The loudest Solana tokens, ranked by boost spend.</h2>
+      <p>Pulled straight from public DEX feeds. Slot one stays reserved for the Xavvi token and lights up once its address is announced.</p>
+    </div>
+    <div class="board spot" id="board" role="table" aria-label="Solana market board" data-reveal>
+      <div class="board-err" id="board-err" role="status" hidden></div>
+      <div class="row head" role="row">
+        <span role="columnheader">#</span><span role="columnheader">Token</span>
+        <span role="columnheader" class="r">Price</span><span role="columnheader" class="r">24h</span>
+        <span role="columnheader" class="r hide-m">Volume</span><span role="columnheader" class="r hide-m">Liquidity</span>
+      </div>
+      {{OWN_ROW}}
+      <div id="rows">{{SKELETON_ROWS}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="orb" aria-hidden="true" data-parallax="-0.12"></div>
+  <div class="wrap">
+    <p class="tag" data-reveal><i class="dot"></i>Ideas underneath it all</p>
+    <h2 id="features-title" data-split>Eight working ideas hold this up.</h2>
+    <ul class="fgrid" data-stagger>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><h3>Plain-language review</h3><p>Every transfer is restated as intent first and bytes second, so an approval screen says what will happen.</p></article></li>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><h3>Owner-written limits</h3><p>Caps, allowlists and cooldowns come from the holder. Nobody but the holder picks a ceiling.</p></article></li>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>A reviewer in a vault</h3><p>The check runs inside locked-down hardware, well away from whichever app asked for it.</p></article></li>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a6 6 0 0 0-6 6v3M12 8a2 2 0 0 0-2 2v6M12 4a6 6 0 0 1 6 6v2c0 3-1 5-2 7M14 11v3c0 2-.5 3.5-1.2 5"/></svg></span><h3>Bound verdicts</h3><p>Each verdict names one transaction precisely; swap a single byte and it stops applying.</p></article></li>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v2M21 12v2"/></svg></span><h3>Agent leashes</h3><p>Bots may draft payments. Ceilings and recipient lists stay in human hands.</p></article></li>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><h3>Local receipts</h3><p>Optional records live locally beside whoever owns them and travel solely by deliberate export.</p></article></li>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></span><h3>Quantum-minded signing</h3><p>The design stays open to whichever signature upgrades the chain adopts next.</p></article></li>
+      <li data-reveal><article class="fcard tilt spot gb"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg></span><h3>A board that never waits</h3><p>A public market view runs from day one, independent of any address announcement.</p></article></li>
+    </ul>
+  </div>
+</section>
+
+<section class="checks" id="checks" aria-labelledby="checks-title">
+  <div class="wrap">
+    <h2 id="checks-title" data-split>Three checks before any signature.</h2>
+    <ol class="steps" data-stagger>
+      <li data-reveal>
+        <div class="art spot"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="14" width="60" height="68" rx="10"/><path d="M32 34h32M32 48h32M32 62h18"/></svg></div>
+        <h3>Describe</h3>
+        <p>Spell out who may be paid, how much, and how often.</p>
+      </li>
+      <li data-reveal>
+        <div class="art spot"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 12 80 26v22c0 20-13 32-32 38C29 80 16 68 16 48V26z"/><path d="m34 48 10 10 18-20"/></svg></div>
+        <h3>Inspect</h3>
+        <p>Tamper-proof silicon weighs each request versus that brief.</p>
+      </li>
+      <li data-reveal>
+        <div class="art spot"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 70c8-26 16-38 24-30s10 24 18 8 8-20 14-26"/><circle cx="76" cy="22" r="7"/><path d="M20 80h56"/></svg></div>
+        <h3>Approve</h3>
+        <p>Only a matching payment ever reaches your signature.</p>
+      </li>
+    </ol>
+    <div class="glass spot" data-reveal>
+      <span class="mask-mark" aria-hidden="true"></span>
+      <div class="glass-body" role="status">
+        <p class="glass-label"><i class="dot"></i>Design status</p>
+        <strong>Whitepaper first, code next.</strong>
+        <p>Work is staged in phases. Just the board above runs live today; whatever else you read here describes direction, not shipped product.</p>
+      </div>
+      <div class="glass-actions"><a class="btn btn-glass" href="#direction">Explore direction</a><a class="btn btn-lime" href="#market">Back to the board</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow" aria-labelledby="flow-title">
+  <div class="wrap">
+    <p class="tag" data-reveal><i class="dot"></i>Design direction</p>
+    <h2 id="flow-title" data-split>Follow one payment from draft to signature.</h2>
+    <ol class="flow-list">
+      <svg class="flow-path" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M12 0 C20 40 4 80 12 120 S20 200 12 240 S4 320 12 400" vector-effect="non-scaling-stroke"/><path class="draw" d="M12 0 C20 40 4 80 12 120 S20 200 12 240 S4 320 12 400" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+      <li class="step"><span class="node">1</span><div class="step-card tilt spot gb"><h3>Wallets assemble a draft</h3><p>Payee, sum plus fee get assembled, still unsigned, still revocable.</p></div></li>
+      <li class="step"><span class="node">2</span><div class="step-card tilt spot gb"><h3>The holder's limits ride along</h3><p>Caps plus allowlists travel alongside that draft as plain, readable data.</p></div></li>
+      <li class="step"><span class="node">3</span><div class="step-card tilt spot gb"><h3>Hardware weighs both</h3><p>The reviewer compares draft against limits and returns a verdict bound to those exact bytes.</p></div></li>
+      <li class="step"><span class="node">4</span><div class="step-card tilt spot gb"><h3>Only a match reaches signing</h3><p>Signing happens once a verdict fits. Otherwise the flow halts and explains why.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tour" id="direction" aria-labelledby="tour-title">
+  <div class="wrap">
+    <h2 id="tour-title" data-split>Where Xavvi is headed.</h2>
+    <div class="tabs" role="tablist" aria-label="Direction topics" data-reveal>
+      <button role="tab" id="tab-0" aria-controls="panel" aria-selected="true" data-i="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6z"/></svg>Shield</button>
+      <button role="tab" id="tab-1" aria-controls="panel" aria-selected="false" data-i="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg>Agents</button>
+      <button role="tab" id="tab-2" aria-controls="panel" aria-selected="false" data-i="2" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Receipts</button>
+      <button role="tab" id="tab-3" aria-controls="panel" aria-selected="false" data-i="3" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg>Toolkit</button>
+      <button role="tab" id="tab-4" aria-controls="panel" aria-selected="false" data-i="4" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.700 6 6M15 14.500c3 0 5 2 6 5"/></svg>Community</button>
+    </div>
+    <div class="tour-stage" id="panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+      <div class="tour-copy"><h3 id="t-title"></h3><p id="t-body"></p><div class="tour-actions actions"><a class="btn btn-dark" href="#market">Open the board</a><a class="tour-link" href="#checks">Revisit the checks</a></div></div>
+      <div class="tour-display spot">
+        <div class="sheet"><h4 id="s-title"></h4><ol id="s-list"></ol><p id="s-note"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="deep" id="chain" aria-labelledby="deep-title">
+  <div class="wrap deep-grid">
+    <div class="deep-copy">
+      <h2 id="deep-title" data-split><span class="net"><i class="sol" aria-hidden="true"></i>Solana</span> moves fast. <span class="accent">Its keys should age slowly.</span></h2>
+      <p data-reveal>Quantum-capable machines are a question of when, not whether. Xavvi leans on sealed reviews today and keeps its signing design open to whatever the chain adopts next.</p>
+      <a class="btn btn-lime mag" href="#visibility" data-reveal>Who sees what</a>
+    </div>
+    <div class="deep-art" aria-hidden="true" data-reveal data-parallax="-0.07">
+      <div class="slab s1"></div><div class="slab s2"></div><div class="slab s3"></div>
+      <span class="glyph g-main"></span>
+    </div>
+  </div>
+</section>
+
+<section class="vis" id="visibility" aria-labelledby="vis-title">
+  <div class="wrap">
+    <div class="vis-intro">
+      <h2 id="vis-title" data-split>Who sees what.</h2>
+      <p data-reveal>Every stage receives just enough information to do its job. Treat these as design goals still in progress, nothing more.</p>
+    </div>
+    <table class="vis-table" data-reveal>
+      <thead><tr><th scope="col">Layer</th><th scope="col">Knows</th><th scope="col">Provable</th></tr></thead>
+      <tbody>
+        <tr class="spot"><th scope="row"><span>Holder wallet</span></th><td><strong aria-hidden="true">Knows</strong>Private keys, balances, the pending request.</td><td><strong aria-hidden="true">Provable</strong>Keys stay put on hardware that generated them.</td></tr>
+        <tr class="spot"><th scope="row"><span>Review enclave</span></th><td><strong aria-hidden="true">Knows</strong>Payment details plus owner limits, locked inside sealed-off silicon.</td><td><strong aria-hidden="true">Provable</strong>A signed verdict bound to byte-for-byte transaction contents.</td></tr>
+        <tr class="spot"><th scope="row"><span>Relay</span></th><td><strong aria-hidden="true">Knows</strong>Scrambled traffic, plus how large it is.</td><td><strong aria-hidden="true">Provable</strong>Plaintext never crosses without a device-side seal.</td></tr>
+        <tr class="spot"><th scope="row"><span>Solana</span></th><td><strong aria-hidden="true">Knows</strong>The finished, signed transfer, identical to any other.</td><td><strong aria-hidden="true">Provable</strong>Finality visible through any block explorer.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="token" id="token" aria-labelledby="token-title">
+  <div class="wrap">
+    <div class="token-card gb" data-reveal>
+      <p class="tag"><i class="dot"></i>Contract address</p>
+      <h2 id="token-title" data-split>One address. No lookalikes.</h2>
+      <p class="token-copy">Once an address exists, it lands here and up top, one click from your clipboard. Until then both spots stay blank deliberately, and any string found elsewhere is unrelated to this project.</p>
+      {{CA_BLOCK}}
+      <div class="token-actions">{{TRADE}}</div>
+    </div>
+    <div class="scards" data-stagger>{{SOCIAL_CARDS}}</div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-wrap">
+    <div class="faq-head"><h2 id="faq-title" data-split>Questions worth asking first.</h2><p data-reveal>Short answers, no gloss. Anything unfinished is marked as unfinished.</p></div>
+    <div class="faq-list" data-stagger>
+{{FAQ}}
+    </div>
+  </div>
+</section>
+
+<section class="outro" aria-labelledby="outro-title">
+  <canvas class="dither" data-color="--ink" data-alpha="0.16" aria-hidden="true"></canvas>
+  <div class="band" aria-hidden="true"><div class="band-track to-left"><span>Describe</span><span>Inspect</span><span>Approve</span><span>Limits</span><span>Verdicts</span><span>Receipts</span><span>Describe</span><span>Inspect</span><span>Approve</span><span>Limits</span><span>Verdicts</span><span>Receipts</span><span>Describe</span><span>Inspect</span><span>Approve</span><span>Limits</span><span>Verdicts</span><span>Receipts</span><span>Describe</span><span>Inspect</span><span>Approve</span><span>Limits</span><span>Verdicts</span><span>Receipts</span></div></div>
+  <div class="wrap">
+    <div class="cta-card gb" data-reveal>
+      <h2 id="outro-title" data-split>Keep an eye on slot one.</h2>
+      <p>It fills the moment an address exists. Until then the board keeps moving without it.</p>
+      <div class="actions center"><a class="btn btn-lime mag" href="#market">Open the board</a><a class="btn btn-ghost mag" href="#faq">Browse questions</a></div>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true"><div class="band-track to-right"><span>Slot one</span><span>Live board</span><span>Own address</span><span>Plain words</span><span>Owner rules</span><span>Slot one</span><span>Live board</span><span>Own address</span><span>Plain words</span><span>Owner rules</span><span>Slot one</span><span>Live board</span><span>Own address</span><span>Plain words</span><span>Owner rules</span><span>Slot one</span><span>Live board</span><span>Own address</span><span>Plain words</span><span>Owner rules</span></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-main">
+    <div class="foot-brand">
+      <a class="brand" href="#hero"><img class="brand-logo" src="brand/xavvi-logo-96.png" width="36" height="36" alt="" /><span class="brand-word">Xavvi</span></a>
+      <p>Hardware-vetted payments, natively Solana.</p>
+      <div class="socials foot-socials">{{SOCIALS}}</div>
+    </div>
+    <div class="foot-dir">
+      <div><h2>Explore</h2><a href="#market">Market board</a><a href="#features">Features</a><a href="#flow">Flow</a><a href="#faq">Questions</a></div>
+      <div><h2>Network</h2><span>Mainnet only</span><a href="#chain">Why it matters</a><a href="#token">Token</a></div>
+      <div><h2>Project</h2><span>Whitepaper lives in git</span><span>MIT licensed</span></div>
+    </div>
+  </div>
+  <div class="wrap foot-end"><span>Xavvi stands alone, unaffiliated with Solana Foundation or any exchange. Market data is informational and is not financial advice.</span></div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
